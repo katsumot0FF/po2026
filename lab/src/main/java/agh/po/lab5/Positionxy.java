@@ -30,10 +30,13 @@ public class Positionxy {
             throw new IllegalArgumentException("Target is bad choose some other destination");
         }
 
-        if (dt < 0 || v < 0) {
+        if (!Double.isFinite(dt) || !Double.isFinite(v)
+                || dt < 0 || v < 0) {
+
             throw new IllegalArgumentException(
-                    "Time and velocity cannot be negative");
+                    "Time and velocity must be finite and nonnegative");
         }
+
 
         double dx = target.x - this.x;
         double dy = target.y - this.y;
