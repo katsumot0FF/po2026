@@ -10,13 +10,37 @@ public class Engine extends Component {
     int hp;
     int torqueNm;
 
-    public int ignite(){
-        for(int i=0;i<=1000;i+=100){
-            System.out.println("------>");
-            System.out.println(i);
-
-
+    public void start(){
+        rpm = 1000;
+        System.out.println(rpm);
         }
+
+    public void stop(){
+        rpm = 0;
+        System.out.println(rpm);
+
+    }
+    public void increaseRPM(int value){
+        rpm += 500;
+        System.out.println("The rpm are increasing and is now at: "+rpm);
+
+    }
+    public void decreaseRPM(int value){
+        if(rpm > 500){
+            rpm = rpm - 500;
+        }
+        System.out.println("The rpm are decreasing and is now at: "+rpm);
+
+    }
+    public int getRPM(){
+        return rpm;
+    }
+
+    public int getMaxRPM(){
         return 0;
     }
-}
+
+
+
+    }
+
