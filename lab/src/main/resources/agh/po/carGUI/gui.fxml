@@ -4,8 +4,10 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.image.*?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane fx:controller="agh.po.carGUI.Carjoystick"
+            xmlns:fx="http://javafx.com/fxml/1"
             prefWidth="1100" prefHeight="740">
+
 
     <top>
         <MenuBar>
@@ -172,3 +174,4 @@
     </center>
 
 </BorderPane>
+

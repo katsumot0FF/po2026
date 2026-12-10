@@ -8,6 +8,8 @@ public class Car {
     private final Positionxy position;
     private boolean turnedOn;
     private double maxSpeed = 180.0;
+    private String model = "Standard";
+    private String registration = "";
 
     public Car(Engine engine, Transmission transmission) {
         this(engine, transmission, new Positionxy());
@@ -69,6 +71,7 @@ public class Car {
                 + getClutch().getWeight();
     }
 
+
     public double getSpeed() {
         if (!turnedOn || getClutch().isPressed()) {
             return 0;
@@ -83,7 +86,32 @@ public class Car {
     }
 
 
+    public String getModel() {
+        return model;
+    }
 
+    public void setModel(String model) {
+        this.model = model;
+    }
 
+    public String getRegistration() {
+        return registration;
+    }
 
+    public void setRegistration(String registration) {
+        this.registration = registration;
+    }
+    public Car(Engine engine,
+               Transmission transmission,
+               Positionxy position,
+               String model,
+               String registration,
+               double maxSpeed) {
+
+        this(engine, transmission, position);
+
+        this.model = Objects.requireNonNull(model);
+        this.registration = Objects.requireNonNull(registration);
+        this.maxSpeed = maxSpeed;
+    }
 }
